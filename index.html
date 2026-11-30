@@ -3,68 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="description" content="Calculadora de BTUs para ar-condicionado residencial.">
-<title>Calculadora de BTUs</title>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Calculadora de BTUs da Olhada Tec: descubra o ar-condicionado certo para o seu cômodo.">
+<title>Calculadora de BTUs | Olhada Tec</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preload" href="assets/GrandisExtended-Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday, money tool for someone choosing an AC
-   IDEA the spec label on an air conditioner box: a big BTU figure and the size to buy
-   PICTURE live result: big BTU number, a stacked bar of cold base + heat additions, and the scale of commercial sizes with the pick lit
-   COLOUR white ground, ink navy, cold blue for the base, heat orange for what adds load
-   TYPE Archivo 800 display + Inter text
-   LAYOUT laptop: inputs left, result panel right, worked sum below; phone: title, inputs, sticky result bar */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1120);--ink:light-dark(#0b1a2e,#e7eef8);--mute:light-dark(#4a5a70,#9fb0c6);--line:light-dark(#d5deea,#26344c);--panel:light-dark(#f1f5fc,#111b2e);--cold:light-dark(#0051f0,#5d8dff);--heat:light-dark(#e2560c,#ff8c4d);--onc:#fff}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* Identidade visual Olhada Tec, versão SITE: preto, ciano #66c4d3, magenta #ae5099, cinza #e8e7e7, degradê ciano→magenta do logo.
+   Fonte da marca: Grandis Extended (títulos, números, botões). Inter nos textos de apoio. */
+@font-face{font-family:Grandis;src:url(assets/GrandisExtended-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Grandis;src:url(assets/GrandisExtended-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Grandis;src:url(assets/GrandisExtended-Black.woff2) format("woff2");font-weight:900;font-display:swap}
+:root{color-scheme:dark;--bg:#000;--panel:#0d0e11;--line:#2a2b31;--ink:#e8e7e7;--mute:#a9a8ae;--cyan:#66c4d3;--mag:#ae5099;--grad:linear-gradient(90deg,#66c4d3,#ae5099);--disp:Grandis,"Arial Black",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(24px,4vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1160px;margin:0 auto}
-h1{font:800 clamp(32px,4.6vw,48px)/1.05 Archivo,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
-.lede{color:var(--mute);margin:0;max-width:62ch}
+.top{padding-block:18px 0}
+.top img{height:clamp(24px,3.2vw,32px);width:auto;display:block}
+.top .wrap{display:flex;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line)}
+h1{font:900 clamp(28px,4.2vw,44px)/1.08 var(--disp);letter-spacing:-.01em;margin:0 0 10px}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--mute);margin:0;max-width:60ch}
 .grid{display:grid;gap:28px;margin-top:28px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:760px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
-form{display:grid;gap:18px;align-content:start}
-.field{display:grid;gap:6px}
-.field>label,.field>.lab{font-weight:600}
+@media(min-width:800px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+form{display:grid;gap:20px;align-content:start}
+.field{display:grid;gap:7px}
+.field>label,.field>.lab{font:700 14px/1.3 var(--disp);text-transform:uppercase;letter-spacing:.02em}
 .hint{color:var(--mute);font-size:14px}
-.inp{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);max-width:220px}
-.inp:focus-within{border-color:var(--cold)}
-.inp input{border:0;background:none;color:var(--ink);font:500 18px Inter,sans-serif;padding:10px 12px;width:100%;outline:none}
+.inp{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);max-width:220px}
+.inp:focus-within{border-color:var(--cyan)}
+.inp input{border:0;background:none;color:var(--ink);font:500 18px Inter,sans-serif;padding:11px 12px;width:100%;outline:none}
 .inp span{padding-right:12px;color:var(--mute);white-space:nowrap}
-.inp.bad{border-color:var(--heat)}
+.inp.bad{border-color:var(--mag)}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{font:500 16px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.seg button:hover{border-color:var(--cold)}
-.seg button[aria-pressed=true]{background:var(--cold);border-color:var(--cold);color:var(--onc)}
-.seg button:focus-visible,.step button:focus-visible,.reset:focus-visible{outline:3px solid color-mix(in srgb,var(--cold) 45%,transparent);outline-offset:2px}
+.seg button{font:500 16px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.seg button:hover{border-color:var(--cyan)}
+.seg button[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:#000;font-weight:600}
+.seg button:focus-visible,.step button:focus-visible,.reset:focus-visible,.loja:focus-visible,.cupom:focus-visible,.sticky a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 .step{display:flex;align-items:center;gap:6px}
-.step button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 22px Inter,sans-serif;cursor:pointer}
-.step button:hover{border-color:var(--cold)}
-.step output{min-width:3ch;text-align:center;font:700 22px Archivo,sans-serif;font-variant-numeric:tabular-nums}
-.reset{justify-self:start;font:500 15px Inter,sans-serif;background:none;border:0;color:var(--cold);text-decoration:underline;cursor:pointer;padding:6px 0}
-.res{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);align-self:start}
-@media(min-width:760px){.res{position:sticky;top:calc(16px + env(safe-area-inset-top,0px))}}
+.step button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:600 22px Inter,sans-serif;cursor:pointer}
+.step button:hover{border-color:var(--cyan)}
+.step button:disabled{opacity:.4;cursor:default}
+.step output{min-width:3ch;text-align:center;font:900 22px var(--disp);font-variant-numeric:tabular-nums}
+.reset{justify-self:start;font:500 15px Inter,sans-serif;background:none;border:0;color:var(--cyan);text-decoration:underline;cursor:pointer;padding:6px 0}
+.res{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,30px);align-self:start}
+@media(min-width:800px){.res{position:sticky;top:calc(16px + env(safe-area-inset-top,0px))}}
 .k{color:var(--mute);font-size:15px;margin:0}
-.big{font:800 clamp(48px,8vw,80px)/1 Archivo,sans-serif;letter-spacing:-.03em;margin:4px 0 2px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.big small{font-size:.32em;font-weight:700;letter-spacing:0;color:var(--mute);margin-left:6px}
-.pick{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:16px 0 0;padding:14px 16px;background:var(--cold);color:var(--onc);border-radius:12px}
-.pick b{font:800 30px Archivo,sans-serif;white-space:nowrap}
-.lojas{display:grid;gap:8px;margin-top:14px}
-.lojas .k{margin:0}
-.loja{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;min-height:48px;padding:10px 14px;border:1.5px solid var(--cold);border-radius:12px;background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600}
-.loja b{color:var(--cold);white-space:nowrap}
-.loja:hover{background:color-mix(in srgb,var(--cold) 10%,var(--bg))}
-.loja:focus-visible{outline:3px solid color-mix(in srgb,var(--cold) 45%,transparent);outline-offset:2px}
-.cupom{display:grid;gap:4px;margin-top:16px;padding:16px 18px;border-radius:12px;background:#c94300;color:#fff;text-decoration:none;text-align:center}
-.cupom b{font:800 clamp(19px,2.4vw,23px)/1.15 Archivo,sans-serif;letter-spacing:.01em}
-.cupom span{font-weight:600;font-size:15px}
-.cupom:hover{background:#a83800}
-.cupom:focus-visible{outline:3px solid color-mix(in srgb,#c94300 45%,transparent);outline-offset:2px}
-.sticky a{color:var(--onc);font-weight:700;white-space:nowrap}
-.bar{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:24px 0 10px;background:var(--line)}
+.big{font:900 clamp(44px,7vw,72px)/1 var(--disp);letter-spacing:-.02em;margin:6px 0 4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.big small{font-size:.28em;font-weight:700;letter-spacing:0;color:var(--mute);margin-left:8px}
+.pick{margin:10px 0 0;font-size:17px}
+.pick b{font:900 19px var(--disp);color:var(--cyan);white-space:nowrap}
+.lojas{display:grid;gap:12px;margin-top:20px;scroll-margin-top:24px}
+.lojas h3{margin:0;font:900 15px/1.3 var(--disp);text-transform:uppercase;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.lojas h3::after{content:"↓";font-family:Inter,sans-serif;color:var(--cyan);animation:bob 1.2s ease-in-out infinite}
+.loja{position:relative;display:flex;justify-content:space-between;align-items:center;gap:6px 14px;flex-wrap:wrap;min-height:68px;padding:14px 18px;border-radius:14px;background:var(--grad);color:#000;text-decoration:none;isolation:isolate}
+.loja::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--grad);z-index:-1;animation:pulse 1.8s ease-out infinite}
+.loja:nth-child(3)::before{animation-delay:.9s}
+.loja span{font:900 clamp(16px,2vw,19px)/1.2 var(--disp)}
+.loja b{font:700 14px/1.2 var(--disp);text-transform:uppercase;white-space:nowrap;background:#000;color:var(--ink);padding:9px 12px;border-radius:9px}
+.loja:hover{transform:translateY(-1px)}
+.loja:hover b{background:#16171b}
+@keyframes pulse{0%{transform:scale(1);opacity:.75}80%,100%{transform:scale(1.07,1.35);opacity:0}}
+@keyframes bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+.cupom{display:grid;gap:6px;margin-top:16px;padding:18px;border-radius:14px;background:var(--ink);color:#000;text-decoration:none;text-align:center}
+.cupom b{font:900 clamp(17px,2.2vw,21px)/1.2 var(--disp);text-transform:uppercase}
+.cupom span{font-weight:600;font-size:15px;color:#6e2b5f}
+.cupom:hover{background:#fff}
+.bar{display:flex;height:18px;border-radius:6px;overflow:hidden;margin:26px 0 10px;background:var(--line)}
 .bar i{display:block;height:100%;transition:width .35s ease}
 .bar i+i{border-left:2px solid var(--panel)}
 .leg{display:grid;gap:4px;font-size:14px;margin:0;padding:0;list-style:none}
@@ -72,33 +82,42 @@ form{display:grid;gap:18px;align-content:start}
 .leg li::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c)}
 .leg b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .leg .zero{color:var(--mute)}
-.scale{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
-.scale span{font:600 14px Inter,sans-serif;padding:6px 10px;border-radius:8px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
-.scale span.on{border-color:var(--cold);background:color-mix(in srgb,var(--cold) 14%,transparent);color:var(--ink)}
+.scale{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.scale span{font:700 13px var(--disp);padding:7px 10px;border-radius:8px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.scale span.on{border-color:var(--cyan);background:var(--cyan);color:#000}
+.scale span.wide{white-space:normal}
 .note{margin:20px 0 0;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
-.calc h2{font:700 24px/1.2 Archivo,sans-serif;margin:0 0 14px}
+.calc h2{font:900 clamp(20px,2.6vw,26px)/1.2 var(--disp);text-transform:uppercase;margin:0 0 14px}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:600;color:var(--mute);font-size:14px}
 td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
 tr.tot td{border-bottom:0;font-weight:700;font-size:17px}
+tr.tot td.n{color:var(--cyan)}
 .foot{font-size:14px;color:var(--mute)}
 .sticky{display:none}
-@media(max-width:759px){
-.sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;justify-content:space-between;align-items:center;gap:12px;background:var(--cold);color:var(--onc);padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px));font-weight:600}
-.sticky b{font:800 22px Archivo,sans-serif;white-space:nowrap}
-body{padding-bottom:76px}
+@media(max-width:799px){
+.sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;justify-content:space-between;align-items:center;gap:12px;background:#000;border-top:2px solid var(--cyan);padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px))}
+.sticky b{font:900 20px var(--disp);white-space:nowrap}
+.sticky small{display:block;color:var(--mute);font-size:13px}
+.sticky a{position:relative;isolation:isolate;font:900 14px var(--disp);text-transform:uppercase;white-space:nowrap;color:#000;background:var(--grad);padding:13px 16px;border-radius:10px;text-decoration:none}
+.sticky a::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--grad);z-index:-1;animation:pulse 1.8s ease-out infinite}
+body{padding-bottom:84px}
 }
-@media(max-width:600px){table{font-size:14px}th,td{padding:8px 4px}}
-@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 4px}.loja{padding:14px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}.loja::before,.sticky a::before,.lojas h3::after{animation:none;opacity:0}}
 </style>
 </head>
 <body>
 
-<div class="band"><div class="wrap">
-<h1>Calculadora de BTUs</h1>
-<p class="lede">Preencha os dados do cômodo e veja quantos BTUs o seu ar-condicionado precisa ter. Cálculo para uso residencial.</p>
+<header class="band top"><div class="wrap">
+<img src="assets/logo-olhada-tec.png" alt="Olhada Tec" width="720" height="106">
+</div></header>
+
+<main class="band"><div class="wrap">
+<h1>CALCULADORA DE <span>BTUs</span></h1>
+<p class="lede">Preencha os dados do cômodo e descubra quantos BTUs o seu ar-condicionado precisa ter. No fim, é só clicar no aparelho indicado.</p>
 
 <div class="grid">
 <form id="f" novalidate>
@@ -120,7 +139,7 @@ body{padding-bottom:76px}
 <span class="hint">Sol da tarde geralmente conta como forte.</span>
 </div>
 <div class="field">
-<span class="lab" id="l-pes">Quantas pessoas costumam ficar no ambiente?</span>
+<span class="lab" id="l-pes">Quantas pessoas ficam no ambiente?</span>
 <div class="step" role="group" aria-labelledby="l-pes">
 <button type="button" id="menos" aria-label="Menos uma pessoa">−</button><output id="pes" aria-live="polite">2</output><button type="button" id="mais" aria-label="Mais uma pessoa">+</button>
 </div>
@@ -146,7 +165,7 @@ body{padding-bottom:76px}
 <section class="res" aria-live="polite">
 <p class="k">Seu ambiente precisa de</p>
 <p class="big"><span id="btu">7.160</span><small>BTU/h</small></p>
-<div class="pick"><span>Aparelho recomendado</span><b id="rec">9.000 BTUs</b></div>
+<p class="pick">Aparelho recomendado: <b id="rec">9.000 BTUs</b></p>
 <div class="lojas" id="lojas" hidden></div>
 <a class="cupom" href="https://tr.ee/olhadapromos?utm_source=beacons&amp;utm_medium=lib_share&amp;utm_campaign=olhadatec" target="_blank" rel="noopener"><b>SE QUISER CONSEGUIR CUPONS PRA TODOS ELES</b><span>Entre no grupo da Olhada Promos →</span></a>
 <div class="bar" id="bar"></div>
@@ -155,26 +174,25 @@ body{padding-bottom:76px}
 <p class="note">Se o ambiente tiver muita entrada de ar (porta ou janela abrindo, frestas) ou for muito úmido ou ensolarado, considere subir um tamanho.</p>
 </section>
 </div>
-</div></div>
+</div></main>
 
-<div class="band calc"><div class="wrap">
+<section class="band calc"><div class="wrap">
 <h2>Como chegamos nesse número</h2>
 <div class="scroll"><table>
 <thead><tr><th>Item</th><th>Regra</th><th style="text-align:right">BTUs</th></tr></thead>
 <tbody id="tb"></tbody>
 </table></div>
 <p class="foot">Base de 600 BTU por m², com ajustes por altura do teto, sol, pessoas, eletrônicos e ambiente integrado. O resultado é uma estimativa: vedação e hábitos de uso também influenciam.</p>
-</div></div>
+</div></section>
 
-<div class="sticky" aria-hidden="true"><span id="s-btu">7.160 BTU/h</span><span>Compre: <b id="s-rec">9.000</b></span><a id="s-go" href="#lojas" tabindex="-1" hidden>Ver modelos</a></div>
+<div class="sticky"><span><small>Você precisa de</small><b id="s-rec">9.000 BTUs</b></span><a id="s-go" href="#lojas" hidden>Ver aparelhos</a></div>
 
 <script>
 {
-/* ===== APARELHOS INDICADOS (preencher com a lista do Jordão) =====
+/* ===== APARELHOS INDICADOS =====
    Um item por aparelho. Pode ter mais de um aparelho no mesmo BTU.
-   { btu: 9000, nome: "Marca Modelo Inverter 9.000", link: "https://..." },
-   Os tamanhos da calculadora passam a ser os BTUs desta lista.
-   Enquanto a lista estiver vazia, usa os tamanhos padrão abaixo. */
+   { btu: 9000, nome: "Marca Modelo 9.000", link: "https://..." },
+   Os tamanhos da calculadora são os BTUs desta lista. */
 const PRODUTOS=[
   { btu: 9000,  nome: "Midea 9.000 BTUs",  link: "https://meli.la/1J3gS3K" },
   { btu: 9000,  nome: "Daikin 9.000 BTUs", link: "https://meli.la/1mNzn4G" },
@@ -186,13 +204,12 @@ const PRODUTOS=[
   { btu: 24000, nome: "Daikin 24.000 BTUs", link: "https://meli.la/2tt6p6g" },
 ];
 const PADRAO=[9000,12000,18000,24000,30000,36000,48000,60000];
-/* ================================================================= */
+/* =============================== */
 const SIZES=PRODUTOS.length?[...new Set(PRODUTOS.map(p=>+p.btu))].sort((a,b)=>a-b):PADRAO;
 const MAX=SIZES[SIZES.length-1];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const okUrl=u=>/^https?:\/\//i.test(String(u));
-const DEF={area:"8",alt:"2,50",sol:"forte",pes:2,ele:"sim",int:"nao"};
-const st={...DEF};
+const st={area:"8",alt:"2,50",sol:"forte",pes:2,ele:"sim",int:"nao"};
 const $=id=>document.getElementById(id);
 const fmt=n=>Math.round(n).toLocaleString("pt-BR");
 const num=s=>{const v=parseFloat(String(s).replace(/\s/g,"").replace(",","."));return isFinite(v)?v:NaN};
@@ -206,28 +223,27 @@ function calc(){
   const base=a*600;
   const fh=h>3.5?.3:h>=3?.2:h>=2.8?.1:0;
   const fs=st.sol==="forte"?.2:st.sol==="medio"?.1:0;
+  const extra=Math.max(0,st.pes-1);
   const parts=[
-    {n:"BTU base",r:fmt(a).replace(/^0$/,"0")+" m² × 600",v:base,c:"var(--cold)"},
-    {n:"Altura do teto",r:fh?`+${fh*100}% (teto de ${String(st.alt).replace(".",",")} m)`:"Até 2,79 m não muda",v:base*fh,c:"color-mix(in srgb,var(--heat) 55%,var(--cold))"},
-    {n:"Sol",r:fs?`+${fs*100}% (sol ${st.sol==="forte"?"forte":"médio"})`:"Pouco sol não muda",v:base*fs,c:"var(--heat)"},
-    {n:"Pessoas",r:`600 × ${Math.max(0,st.pes-1)} pessoa${st.pes-1===1?"":"s"} além da primeira`,v:Math.max(0,st.pes-1)*600,c:"color-mix(in srgb,var(--heat) 75%,#000)"},
-    {n:"Eletrônicos",r:st.ele==="sim"?"+800 por eletrônicos fortes":"Sem eletrônicos fortes",v:st.ele==="sim"?800:0,c:"color-mix(in srgb,var(--heat) 60%,#fff)"},
-    {n:"Ambiente integrado",r:st.int==="sim"?"+30% do BTU base":"Ambiente fechado",v:st.int==="sim"?base*.3:0,c:"color-mix(in srgb,var(--heat) 40%,var(--ink))"}
+    {n:"BTU base",r:(okA?String(st.area).replace(".",","):"0")+" m² × 600",v:base,c:"#66c4d3"},
+    {n:"Altura do teto",r:fh?`+${fh*100}% (teto de ${String(st.alt).replace(".",",")} m)`:"Até 2,79 m não muda",v:base*fh,c:"#8aa9c9"},
+    {n:"Sol",r:fs?`+${fs*100}% (sol ${st.sol==="forte"?"forte":"médio"})`:"Pouco sol não muda",v:base*fs,c:"#ae5099"},
+    {n:"Pessoas",r:`600 × ${extra} pessoa${extra===1?"":"s"} além da primeira`,v:extra*600,c:"#d38cc3"},
+    {n:"Eletrônicos",r:st.ele==="sim"?"+800 por eletrônicos fortes":"Sem eletrônicos fortes",v:st.ele==="sim"?800:0,c:"#9c8fb8"},
+    {n:"Ambiente integrado",r:st.int==="sim"?"+30% do BTU base":"Ambiente fechado",v:st.int==="sim"?base*.3:0,c:"#e8e7e7"}
   ];
-  parts[0].r=(okA?String(st.area).replace(".",","):"0")+" m² × 600";
   const tot=Math.round(parts.reduce((s,p)=>s+p.v,0));
   const rec=SIZES.find(x=>x>=tot);
   $("btu").textContent=fmt(tot);
-  $("rec").textContent=!tot?"—":rec?fmt(rec)+" BTUs":"Mais de "+fmt(MAX);
-  $("s-btu").textContent=fmt(tot)+" BTU/h";
-  $("s-rec").textContent=!tot?"—":rec?fmt(rec):fmt(MAX)+"+";
+  $("rec").textContent=!tot?"—":rec?fmt(rec)+" BTUs":"mais de "+fmt(MAX)+" BTUs";
+  $("s-rec").textContent=!tot?"—":rec?fmt(rec)+" BTUs":fmt(MAX)+"+ BTUs";
   const lista=tot&&rec?PRODUTOS.filter(p=>+p.btu===rec&&okUrl(p.link)):[];
   $("lojas").hidden=!lista.length;
-  $("lojas").innerHTML=lista.length?`<p class="k">${lista.length>1?"Modelos indicados":"Modelo indicado"}</p>`+lista.map(p=>`<a class="loja" href="${esc(p.link)}" target="_blank" rel="noopener"><span>${esc(p.nome)}</span><b>Ver no Mercado Livre →</b></a>`).join(""):"";
+  $("lojas").innerHTML=lista.length?`<h3>Clique e veja o aparelho indicado</h3>`+lista.map(p=>`<a class="loja" href="${esc(p.link)}" target="_blank" rel="noopener"><span>${esc(p.nome)}</span><b>Ver no Mercado Livre →</b></a>`).join(""):"";
   $("s-go").hidden=!lista.length;
   $("bar").innerHTML=tot?parts.filter(p=>p.v>0).map(p=>`<i style="width:${p.v/tot*100}%;background:${p.c}" title="${p.n}"></i>`).join(""):"";
   $("leg").innerHTML=parts.map(p=>`<li style="--c:${p.c}" class="${p.v?"":"zero"}"><span>${p.n}</span><b>${p.v?"+"+fmt(p.v):"0"}</b></li>`).join("");
-  $("scale").innerHTML=SIZES.map(x=>`<span class="${x===rec&&tot?"on":""}">${fmt(x/1000)} mil</span>`).join("")+(tot&&!rec?`<span class="on">Acima de ${fmt(MAX/1000)} mil: use mais de um aparelho ou fale com um técnico</span>`:"");
+  $("scale").innerHTML=SIZES.map(x=>`<span class="${x===rec&&tot?"on":""}">${fmt(x/1000)} mil</span>`).join("")+(tot&&!rec?`<span class="on wide">Acima de ${fmt(MAX/1000)} mil: use mais de um aparelho ou fale com um técnico</span>`:"");
   $("tb").innerHTML=parts.map(p=>`<tr><td>${p.n}</td><td>${p.r}</td><td class="n">${p.v?fmt(p.v):"0"}</td></tr>`).join("")+`<tr class="tot"><td>Total</td><td></td><td class="n">${fmt(tot)}</td></tr>`;
 }
 
