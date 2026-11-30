@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
-<title>Calculadora de BTUs | Olhada Tec</title>
-<meta name="description" content="Descubra em 30 segundos o ar-condicionado certo para o seu cômodo e veja os modelos indicados pelo Olhada Tec.">
+<title>Olhada nas Promoções | Salvando seu R$</title>
+<meta name="description" content="Descubra em 30 segundos o ar-condicionado certo para o seu cômodo e veja os modelos indicados pelo Olhada nas Promoções.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Calculadora de BTUs | Olhada Tec">
+<meta property="og:title" content="Calculadora de BTUs | Olhada nas Promoções">
 <meta property="og:description" content="Descubra em 30 segundos o ar-condicionado certo para o seu cômodo.">
 <meta property="og:url" content="https://aqueleotaldohacker-glitch.github.io/calculadora-btu/">
 <meta property="og:image" content="https://aqueleotaldohacker-glitch.github.io/calculadora-btu/assets/og.png">
@@ -40,8 +40,12 @@ a{color:inherit}
 /* topo */
 .top{padding-block:16px}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.top img{height:clamp(22px,3vw,28px);width:auto;display:block}
-.top small{color:var(--mute);font-size:13px;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{width:clamp(42px,5vw,50px);height:auto;aspect-ratio:1;border-radius:50%;display:block;flex:none;padding:2px;background:var(--grad)}
+.brand b{display:block;font:900 clamp(14px,1.7vw,17px)/1.15 var(--disp)}
+.brand small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.top>.wrap>small{color:var(--mute);font-size:13px;white-space:nowrap}
+@media(max-width:480px){.top>.wrap>small{display:none}}
 
 /* palco: título à esquerda, quiz à direita no computador; empilhado no celular */
 .stage{padding-block:clamp(8px,2.4vw,36px) 48px;flex:1}
@@ -175,14 +179,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
 <body>
 
 <header class="band top"><div class="wrap">
-<img src="assets/logo-olhada-tec.png" alt="Olhada Tec" width="720" height="106">
+<div class="brand"><img src="assets/avatar.png" alt="" width="150" height="150"><span><b>Olhada nas Promoções</b><small>Salvando seu R$</small></span></div>
 <small>Calculadora de BTUs</small>
 </div></header>
 
 <main class="band stage"><div class="wrap" id="stage">
 <div class="intro" id="hero">
 <h1>Qual ar-condicionado <span class="gt">você precisa?</span></h1>
-<p class="sub">Responda 5 perguntas rápidas e descubra os BTUs certos para o seu cômodo, com os aparelhos que o Olhada Tec indica.</p>
+<p class="sub">Responda 5 perguntas rápidas e descubra os BTUs certos para o seu cômodo, com os aparelhos que o Olhada nas Promoções indica.</p>
 <ul class="ticks"><li>Leva 30 segundos</li><li>Grátis</li><li>Sem cadastro</li></ul>
 <div class="ac" aria-hidden="true">
 <svg viewBox="0 0 400 230">
@@ -206,7 +210,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
 </div></main>
 
 <footer class="band"><div class="wrap">
-<span>© Olhada Tec · Calculadora para uso residencial. O resultado é uma estimativa.</span></div></footer>
+<span>© Olhada nas Promoções · Calculadora para uso residencial. O resultado é uma estimativa.</span></div></footer>
 
 <script>
 {
@@ -328,11 +332,11 @@ function result(){
   if(rec.qty===1){ideal=`O ideal: ar de ${fmt(rec.size)} BTUs`;why=`Cobre os ${fmt(tot)} BTUs ${R.d} com folga, sem gastar energia à toa.`}
   else if(rec.qty===2){ideal=`O ideal: 2 aparelhos de ${fmt(rec.size)} BTUs`;why=`Um aparelho só não dá conta de ${fmt(tot)} BTUs. Com 2 de ${fmt(rec.size)} (${fmt(rec.size*2)} no total) o ambiente gela por igual.`}
   else{ideal=`Ambiente grande: mais de ${fmt(MAX*2)} BTUs`;why=`Para esse tamanho, o ideal é um projeto com um técnico de climatização.`}
-  const prods=rec.qty?`<section class="sec"><h2>Os aparelhos que o Olhada Tec indica</h2><p class="help">Escolhidos para ${fmt(rec.size)} BTUs. Toque para ver o preço de hoje.</p><div class="prods">`+
+  const prods=rec.qty?`<section class="sec"><h2>Os aparelhos que o Olhada nas Promoções indica</h2><p class="help">Escolhidos para ${fmt(rec.size)} BTUs. Toque para ver o preço de hoje.</p><div class="prods">`+
     lista.map(p=>`<a class="prod" href="${esc(p.link)}" target="_blank" rel="noopener">${p.tag?`<span class="tag${p.destaque?" hot":""}">${esc(p.tag)}</span>`:""}<span class="brand">${esc(p.marca)}</span><span class="spec">${fmt(p.btu)} BTUs${rec.qty===2?` · <span class="qty">leve 2 unidades</span>`:""}</span><span class="cta">Ver preço de hoje →</span><span class="safe"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 1.5 2.5 3.2v3.3c0 2.8 2 4.8 4.5 6 2.5-1.2 4.5-3.2 4.5-6V3.2z"/><path d="M5 7l1.5 1.5L9.2 5.8" stroke-linecap="round"/></svg>Compra Garantida do Mercado Livre</span></a>`).join("")+`</div></section>`
     :`<div class="big-note"><b>Precisa de um projeto sob medida.</b> Acima de ${fmt(MAX*2)} BTUs vale chamar um técnico para dividir o ambiente em mais aparelhos.</div>`;
   const url=location.href.split("#")[0];
-  const wa="https://wa.me/?text="+encodeURIComponent(`Descobri o ar-condicionado certo pro meu cômodo com a calculadora do Olhada Tec. Faz a sua, leva 30 segundos: ${url}`);
+  const wa="https://wa.me/?text="+encodeURIComponent(`Descobri o ar-condicionado certo pro meu cômodo com a calculadora do Olhada nas Promoções. Faz a sua, leva 30 segundos: ${url}`);
   app.innerHTML=`<div class="res">
   <div class="reveal"><p class="k">${R.s} de ${esc(String(st.area).replace(".",","))} m² precisa de</p><p class="big"><span class="gt" id="cnt">0</span></p><p class="unit">BTU/h</p>
   <div class="ideal">${ok}<span>${ideal}</span></div><p class="why">${why}</p></div>
