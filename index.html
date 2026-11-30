@@ -5,263 +5,389 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="Calculadora de BTUs da Olhada Tec: descubra o ar-condicionado certo para o seu cômodo.">
 <title>Calculadora de BTUs | Olhada Tec</title>
+<meta name="description" content="Descubra em 30 segundos o ar-condicionado certo para o seu cômodo e veja os modelos indicados pelo Olhada Tec.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de BTUs | Olhada Tec">
+<meta property="og:description" content="Descubra em 30 segundos o ar-condicionado certo para o seu cômodo.">
+<meta property="og:url" content="https://aqueleotaldohacker-glitch.github.io/calculadora-btu/">
+<meta property="og:image" content="https://aqueleotaldohacker-glitch.github.io/calculadora-btu/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preload" href="assets/GrandisExtended-Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Identidade visual Olhada Tec, versão SITE: preto, ciano #66c4d3, magenta #ae5099, cinza #e8e7e7, degradê ciano→magenta do logo.
-   Fonte da marca: Grandis Extended (títulos, números, botões). Inter nos textos de apoio. */
+/* ID visual Olhada Tec, versão SITE: preto, ciano #66c4d3, magenta #ae5099, cinza #e8e7e7, degradê do logo.
+   Fluxo de conversão: pergunta 1 já na primeira tela (sem clique extra) → 5 perguntas de toque → revelação do resultado → aparelhos indicados → cupons → compartilhar. */
 @font-face{font-family:Grandis;src:url(assets/GrandisExtended-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Grandis;src:url(assets/GrandisExtended-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Grandis;src:url(assets/GrandisExtended-Black.woff2) format("woff2");font-weight:900;font-display:swap}
-:root{color-scheme:dark;--bg:#000;--panel:#0d0e11;--line:#2a2b31;--ink:#e8e7e7;--mute:#a9a8ae;--cyan:#66c4d3;--mag:#ae5099;--grad:linear-gradient(90deg,#66c4d3,#ae5099);--disp:Grandis,"Arial Black",system-ui,sans-serif}
+:root{color-scheme:dark;--bg:#000;--panel:#0d0e11;--panel2:#15161b;--line:#2a2b31;--ink:#e8e7e7;--mute:#a9a8ae;--cyan:#66c4d3;--mag:#ae5099;--grad:linear-gradient(90deg,#66c4d3,#ae5099);--disp:Grandis,"Arial Black",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(24px,4vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1160px;margin:0 auto}
-.top{padding-block:18px 0}
-.top img{height:clamp(24px,3.2vw,32px);width:auto;display:block}
-.top .wrap{display:flex;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line)}
-h1{font:900 clamp(28px,4.2vw,44px)/1.08 var(--disp);letter-spacing:-.01em;margin:0 0 10px}
-h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{color:var(--mute);margin:0;max-width:60ch}
-.grid{display:grid;gap:28px;margin-top:28px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:800px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
-form{display:grid;gap:20px;align-content:start}
-.field{display:grid;gap:7px}
-.field>label,.field>.lab{font:700 14px/1.3 var(--disp);text-transform:uppercase;letter-spacing:.02em}
-.hint{color:var(--mute);font-size:14px}
-.inp{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);max-width:220px}
-.inp:focus-within{border-color:var(--cyan)}
-.inp input{border:0;background:none;color:var(--ink);font:500 18px Inter,sans-serif;padding:11px 12px;width:100%;outline:none}
-.inp span{padding-right:12px;color:var(--mute);white-space:nowrap}
-.inp.bad{border-color:var(--mag)}
-.seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{font:500 16px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
-.seg button:hover{border-color:var(--cyan)}
-.seg button[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:#000;font-weight:600}
-.seg button:focus-visible,.step button:focus-visible,.reset:focus-visible,.loja:focus-visible,.cupom:focus-visible,.sticky a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
-.step{display:flex;align-items:center;gap:6px}
-.step button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:600 22px Inter,sans-serif;cursor:pointer}
-.step button:hover{border-color:var(--cyan)}
-.step button:disabled{opacity:.4;cursor:default}
-.step output{min-width:3ch;text-align:center;font:900 22px var(--disp);font-variant-numeric:tabular-nums}
-.reset{justify-self:start;font:500 15px Inter,sans-serif;background:none;border:0;color:var(--cyan);text-decoration:underline;cursor:pointer;padding:6px 0}
-.res{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,30px);align-self:start}
-@media(min-width:800px){.res{position:sticky;top:calc(16px + env(safe-area-inset-top,0px))}}
-.k{color:var(--mute);font-size:15px;margin:0}
-.big{font:900 clamp(44px,7vw,72px)/1 var(--disp);letter-spacing:-.02em;margin:6px 0 4px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.big span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.big small{font-size:.28em;font-weight:700;letter-spacing:0;color:var(--mute);margin-left:8px}
-.pick{margin:10px 0 0;font-size:17px}
-.pick b{font:900 19px var(--disp);color:var(--cyan);white-space:nowrap}
-.lojas{display:grid;gap:12px;margin-top:20px;scroll-margin-top:24px}
-.lojas h3{margin:0;font:900 15px/1.3 var(--disp);text-transform:uppercase;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
-.lojas h3::after{content:"↓";font-family:Inter,sans-serif;color:var(--cyan);animation:bob 1.2s ease-in-out infinite}
-.loja{position:relative;display:flex;justify-content:space-between;align-items:center;gap:6px 14px;flex-wrap:wrap;min-height:68px;padding:14px 18px;border-radius:14px;background:var(--grad);color:#000;text-decoration:none;isolation:isolate}
-.loja::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--grad);z-index:-1;animation:pulse 1.8s ease-out infinite}
-.loja:nth-child(3)::before{animation-delay:.9s}
-.loja span{font:900 clamp(16px,2vw,19px)/1.2 var(--disp)}
-.loja b{font:700 14px/1.2 var(--disp);text-transform:uppercase;white-space:nowrap;background:#000;color:var(--ink);padding:9px 12px;border-radius:9px}
-.loja:hover{transform:translateY(-1px)}
-.loja:hover b{background:#16171b}
-@keyframes pulse{0%{transform:scale(1);opacity:.75}80%,100%{transform:scale(1.07,1.35);opacity:0}}
-@keyframes bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
-.cupom{display:grid;gap:6px;margin-top:16px;padding:18px;border-radius:14px;background:var(--ink);color:#000;text-decoration:none;text-align:center}
-.cupom b{font:900 clamp(17px,2.2vw,21px)/1.2 var(--disp);text-transform:uppercase}
-.cupom span{font-weight:600;font-size:15px;color:#6e2b5f}
-.cupom:hover{background:#fff}
-.bar{display:flex;height:18px;border-radius:6px;overflow:hidden;margin:26px 0 10px;background:var(--line)}
-.bar i{display:block;height:100%;transition:width .35s ease}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+.narrow{max-width:680px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* topo */
+.top{padding-block:16px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top img{height:clamp(22px,3vw,28px);width:auto;display:block}
+.top small{color:var(--mute);font-size:13px;white-space:nowrap}
+
+/* palco: título à esquerda, quiz à direita no computador; empilhado no celular */
+.stage{padding-block:clamp(8px,2.4vw,36px) 48px;flex:1}
+.stage>.wrap{display:grid;gap:22px;align-items:start}
+@media(min-width:900px){.stage>.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px}.intro{position:sticky;top:24px;padding-top:12px}}
+.stage>.wrap.solo{grid-template-columns:minmax(0,1fr);max-width:680px}
+h1{font:900 clamp(27px,3.9vw,46px)/1.06 var(--disp);letter-spacing:-.015em;margin:0 0 12px}
+.sub{color:var(--mute);font-size:clamp(16px,1.6vw,18px);margin:0 0 16px;max-width:52ch}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0;padding:0;list-style:none;font-size:14px;font-weight:600}
+.ticks li{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.ticks li::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--cyan) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.6L12 5.4' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.ac{display:none}
+@media(min-width:900px){.ac{display:block;width:100%;max-width:380px;margin-top:32px}}
+.ac svg{width:100%;height:auto;display:block}
+.flow{animation:flow 2.4s ease-in infinite;opacity:0}
+.flow:nth-of-type(2){animation-delay:.8s}.flow:nth-of-type(3){animation-delay:1.6s}
+@keyframes flow{0%{transform:translateY(-6px);opacity:0}25%{opacity:1}100%{transform:translateY(40px);opacity:0}}
+
+/* quiz */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3.4vw,32px);scroll-margin-top:12px}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.prog .back{background:none;border:0;color:var(--mute);padding:6px 0;font-size:15px;font-weight:600;white-space:nowrap}
+.prog .back:hover{color:var(--ink)}
+.prog .track{flex:1;height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.prog .track i{display:block;height:100%;background:var(--grad);border-radius:6px;transition:width .35s ease}
+.prog .count{font-size:13px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.q{animation:in .32s ease both}
+@keyframes in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.q h2{font:900 clamp(21px,3vw,28px)/1.15 var(--disp);margin:0 0 6px}
+.q .help{color:var(--mute);margin:0 0 18px;font-size:15px}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.opts.cols5{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.cols5 .opt:last-child{grid-column:1/-1;flex-direction:row;align-items:center}
+@media(min-width:620px) and (max-width:899px){.opts.cols5{grid-template-columns:repeat(5,minmax(0,1fr))}.opts.cols5 .opt:last-child{grid-column:auto;flex-direction:column;align-items:flex-start}}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:16px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel2);min-height:64px;transition:border-color .15s,transform .15s}
+.opt:hover{border-color:var(--cyan)}
+.opt:active{transform:scale(.98)}
+.opt[aria-pressed=true]{border-color:var(--cyan);background:color-mix(in srgb,var(--cyan) 14%,var(--panel2))}
+.opt b{font:900 16px/1.2 var(--disp)}
+.opt span{color:var(--mute);font-size:14px;line-height:1.35}
+.opt svg{width:30px;height:30px;color:var(--cyan)}
+.row{display:flex;flex-direction:row;align-items:center;gap:12px}
+.nums{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.nums .opt{align-items:center;justify-content:center;min-height:60px;padding:10px}
+.nums .opt b{font-size:22px}
+.area{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;background:var(--panel2);padding:4px 16px;max-width:260px}
+.area:focus-within{border-color:var(--cyan)}
+.area input{border:0;background:none;color:var(--ink);font:900 30px var(--disp);width:100%;padding:10px 0;outline:none}
+.area span{font:700 18px var(--disp);color:var(--mute)}
+.area input::placeholder{color:#5d5c63;font-size:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.chip{padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:none;font-weight:600;font-size:15px}
+.chip:hover{border-color:var(--cyan)}
+.chip[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:#000}
+.link{background:none;border:0;color:var(--cyan);text-decoration:underline;padding:8px 0;font-weight:600;font-size:15px}
+.dims{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.dims label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.dims input{width:110px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--ink);font:600 18px Inter,sans-serif;padding:10px 12px}
+.dims input:focus{border-color:var(--cyan);outline:none}
+.dims b{font-size:20px;color:var(--mute);padding-top:18px}
+.err{color:#e58ac9;font-size:14px;margin:8px 0 0;min-height:1.2em}
+.det{display:grid;gap:18px}
+.det .lab{font:700 15px/1.3 var(--disp);margin:0 0 8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg .opt{min-height:48px;padding:10px 16px;flex-direction:row;align-items:center}
+.seg .opt b{font:600 15px Inter,sans-serif}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:22px;min-height:60px;border:0;border-radius:14px;background:var(--grad);color:#000;font:900 17px var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.go:disabled{opacity:.35;cursor:default}
+.go:not(:disabled):hover{filter:brightness(1.08)}
+
+/* resultado */
+.res{display:grid;gap:18px}
+.reveal{text-align:center;padding:clamp(20px,4vw,36px) clamp(16px,3vw,28px);border-radius:20px;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--cyan) 16%,var(--panel)),var(--panel) 70%);border:1px solid var(--line)}
+.reveal .k{margin:0;color:var(--mute);font-size:16px}
+.reveal .big{font:900 clamp(52px,11vw,96px)/1 var(--disp);letter-spacing:-.02em;margin:10px 0 2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.reveal .unit{font:700 16px var(--disp);color:var(--mute);margin:0}
+.ideal{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:12px 18px;border-radius:999px;background:var(--ink);color:#000;font:900 clamp(15px,2.2vw,18px)/1.2 var(--disp)}
+.ideal svg{flex:none}
+.why{margin:12px auto 0;color:var(--mute);max-width:46ch;font-size:15px}
+.sec h2{font:900 clamp(19px,2.6vw,24px)/1.2 var(--disp);margin:6px 0 4px}
+.sec .help{color:var(--mute);margin:0 0 14px;font-size:15px}
+.prods{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.prod{position:relative;display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:18px;background:var(--panel);border:1.5px solid var(--line);text-decoration:none;color:var(--ink);isolation:isolate;transition:transform .15s,border-color .15s}
+.prod:hover{transform:translateY(-2px);border-color:var(--cyan)}
+.prod .tag{align-self:flex-start;font:700 12px/1 var(--disp);text-transform:uppercase;letter-spacing:.04em;padding:7px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--cyan)}
+.prod .tag.hot{background:var(--mag);border-color:var(--mag);color:#fff}
+.prod .brand{font:900 clamp(26px,3.4vw,32px)/1 var(--disp)}
+.prod .spec{color:var(--mute);font-size:15px;margin-top:-4px}
+.prod .qty{font-weight:700;color:var(--ink)}
+.cta{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;padding:12px 16px;border-radius:12px;background:var(--grad);color:#000;font:900 15px/1.2 var(--disp);text-transform:uppercase;text-align:center;isolation:isolate}
+.cta::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--grad);z-index:-1;animation:pulse 1.8s ease-out infinite}
+.prod:nth-child(2) .cta::before{animation-delay:.9s}
+@keyframes pulse{0%{transform:scale(1);opacity:.8}80%,100%{transform:scale(1.08,1.45);opacity:0}}
+.safe{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:13px}
+.cupom{display:grid;gap:8px;padding:clamp(18px,3vw,26px);border-radius:18px;background:var(--ink);color:#000;text-decoration:none;text-align:center}
+.cupom .pre{font:700 13px var(--disp);text-transform:uppercase;letter-spacing:.04em;color:#6e2b5f}
+.cupom b{font:900 clamp(19px,3vw,26px)/1.15 var(--disp)}
+.cupom .btn{justify-self:center;margin-top:4px;padding:12px 20px;border-radius:999px;background:#000;color:var(--ink);font:900 14px var(--disp);text-transform:uppercase}
+.cupom:hover .btn{background:#1b1c21}
+.cupom .grp{font-size:13px;color:#55545a}
+.share{display:grid;gap:12px;padding:20px;border-radius:18px;border:1px dashed var(--line)}
+.share p{margin:0;font-weight:600}
+.share .btns{display:flex;flex-wrap:wrap;gap:10px}
+.wa,.cp{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--line);background:var(--panel2)}
+.wa{background:#25d366;border-color:#25d366;color:#04120a}
+.cp:hover{border-color:var(--cyan)}
+.again{justify-self:center;background:none;border:1.5px solid var(--line);border-radius:12px;padding:12px 20px;font-weight:600}
+.again:hover{border-color:var(--cyan)}
+details{border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+summary{cursor:pointer;padding:14px 18px;font-weight:600}
+details .in{padding:0 18px 18px}
+.bar{display:flex;height:14px;border-radius:5px;overflow:hidden;margin:4px 0 12px;background:var(--line)}
+.bar i{display:block;height:100%}
 .bar i+i{border-left:2px solid var(--panel)}
-.leg{display:grid;gap:4px;font-size:14px;margin:0;padding:0;list-style:none}
-.leg li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center}
-.leg li::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c)}
-.leg b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.leg .zero{color:var(--mute)}
-.scale{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
-.scale span{font:700 13px var(--disp);padding:7px 10px;border-radius:8px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
-.scale span.on{border-color:var(--cyan);background:var(--cyan);color:#000}
-.scale span.wide{white-space:normal}
-.note{margin:20px 0 0;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
-.calc h2{font:900 clamp(20px,2.6vw,26px)/1.2 var(--disp);text-transform:uppercase;margin:0 0 14px}
 .scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600;color:var(--mute);font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}
 td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
-tr.tot td{border-bottom:0;font-weight:700;font-size:17px}
+td .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:baseline}
+tr.tot td{border-bottom:0;font-weight:700;font-size:16px}
 tr.tot td.n{color:var(--cyan)}
-.foot{font-size:14px;color:var(--mute)}
-.sticky{display:none}
-@media(max-width:799px){
-.sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;justify-content:space-between;align-items:center;gap:12px;background:#000;border-top:2px solid var(--cyan);padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px))}
-.sticky b{font:900 20px var(--disp);white-space:nowrap}
-.sticky small{display:block;color:var(--mute);font-size:13px}
-.sticky a{position:relative;isolation:isolate;font:900 14px var(--disp);text-transform:uppercase;white-space:nowrap;color:#000;background:var(--grad);padding:13px 16px;border-radius:10px;text-decoration:none}
-.sticky a::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--grad);z-index:-1;animation:pulse 1.8s ease-out infinite}
-body{padding-bottom:84px}
-}
-@media(max-width:600px){table{font-size:14px}th,td{padding:8px 4px}.loja{padding:14px}}
-@media(prefers-reduced-motion:reduce){.bar i{transition:none}.loja::before,.sticky a::before,.lojas h3::after{animation:none;opacity:0}}
+.note{margin:12px 0 0;font-size:14px;color:var(--mute)}
+.big-note{padding:18px;border-radius:14px;border:1.5px solid var(--mag);background:color-mix(in srgb,var(--mag) 12%,var(--panel))}
+footer{padding-block:24px calc(24px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+@media(max-width:520px){.hero .sub{margin-bottom:12px}.nums{grid-template-columns:repeat(4,minmax(0,1fr))}.opt{padding:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.q{animation:none}.cta::before,.flow{animation:none;opacity:0}.prog .track i{transition:none}}
 </style>
 </head>
 <body>
 
 <header class="band top"><div class="wrap">
 <img src="assets/logo-olhada-tec.png" alt="Olhada Tec" width="720" height="106">
+<small>Calculadora de BTUs</small>
 </div></header>
 
-<main class="band"><div class="wrap">
-<h1>CALCULADORA DE <span>BTUs</span></h1>
-<p class="lede">Preencha os dados do cômodo e descubra quantos BTUs o seu ar-condicionado precisa ter. No fim, é só clicar no aparelho indicado.</p>
-
-<div class="grid">
-<form id="f" novalidate>
-<div class="field">
-<label for="area">Área do ambiente</label>
-<div class="inp" id="w-area"><input id="area" inputmode="decimal" autocomplete="off" value="8"><span>m²</span></div>
-<span class="hint">Comprimento × largura. Ex.: 3 × 4 = 12 m²</span>
+<main class="band stage"><div class="wrap" id="stage">
+<div class="intro" id="hero">
+<h1>Qual ar-condicionado <span class="gt">você precisa?</span></h1>
+<p class="sub">Responda 5 perguntas rápidas e descubra os BTUs certos para o seu cômodo, com os aparelhos que o Olhada Tec indica.</p>
+<ul class="ticks"><li>Leva 30 segundos</li><li>Grátis</li><li>Sem cadastro</li></ul>
+<div class="ac" aria-hidden="true">
+<svg viewBox="0 0 400 230">
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#66c4d3"/><stop offset="1" stop-color="#ae5099"/></linearGradient></defs>
+<rect x="20" y="20" width="360" height="112" rx="22" fill="#e8e7e7"/>
+<rect x="20" y="100" width="360" height="32" rx="0" fill="#cfcecf"/>
+<rect x="20" y="20" width="360" height="112" rx="22" fill="none" stroke="#fff" stroke-opacity=".5"/>
+<path d="M20 100h360v10a22 22 0 0 1-22 22H42a22 22 0 0 1-22-22z" fill="#c4c3c5"/>
+<rect x="44" y="112" width="312" height="6" rx="3" fill="#0d0e11"/>
+<circle cx="340" cy="48" r="5" fill="url(#g)"/>
+<text x="302" y="78" font-family="Grandis, sans-serif" font-weight="900" font-size="18" fill="#0d0e11">23°</text>
+<g fill="none" stroke="url(#g)" stroke-width="5" stroke-linecap="round">
+<path class="flow" d="M70 150q60 18 120 0t120 0q30-9 60 0"/>
+<path class="flow" d="M70 150q60 18 120 0t120 0q30-9 60 0"/>
+<path class="flow" d="M70 150q60 18 120 0t120 0q30-9 60 0"/>
+</g>
+</svg>
 </div>
-<div class="field">
-<label for="alt">Altura do teto (pé-direito)</label>
-<div class="inp" id="w-alt"><input id="alt" inputmode="decimal" autocomplete="off" value="2,50"><span>m</span></div>
-<span class="hint">O padrão é cerca de 2,70 m. A partir de 2,80 m o cálculo aumenta.</span>
 </div>
-<div class="field">
-<span class="lab" id="l-sol">Quanto sol bate no ambiente?</span>
-<div class="seg" role="group" aria-labelledby="l-sol" data-k="sol">
-<button type="button" data-v="pouco">Pouco</button><button type="button" data-v="medio">Médio</button><button type="button" data-v="forte">Forte</button>
-</div>
-<span class="hint">Sol da tarde geralmente conta como forte.</span>
-</div>
-<div class="field">
-<span class="lab" id="l-pes">Quantas pessoas ficam no ambiente?</span>
-<div class="step" role="group" aria-labelledby="l-pes">
-<button type="button" id="menos" aria-label="Menos uma pessoa">−</button><output id="pes" aria-live="polite">2</output><button type="button" id="mais" aria-label="Mais uma pessoa">+</button>
-</div>
-<span class="hint">Conte você também. Cada pessoa além da primeira soma 600 BTUs.</span>
-</div>
-<div class="field">
-<span class="lab" id="l-ele">Tem eletrônicos que esquentam?</span>
-<div class="seg" role="group" aria-labelledby="l-ele" data-k="ele">
-<button type="button" data-v="sim">Sim</button><button type="button" data-v="nao">Não</button>
-</div>
-<span class="hint">TV grande, PC gamer, muitos equipamentos ligados.</span>
-</div>
-<div class="field">
-<span class="lab" id="l-int">O ambiente é integrado?</span>
-<div class="seg" role="group" aria-labelledby="l-int" data-k="int">
-<button type="button" data-v="sim">Sim</button><button type="button" data-v="nao">Não</button>
-</div>
-<span class="hint">Ex.: sala e cozinha juntas, sem porta separando.</span>
-</div>
-<button type="button" class="reset" id="reset">Limpar e começar de novo</button>
-</form>
-
-<section class="res" aria-live="polite">
-<p class="k">Seu ambiente precisa de</p>
-<p class="big"><span id="btu">7.160</span><small>BTU/h</small></p>
-<p class="pick">Aparelho recomendado: <b id="rec">9.000 BTUs</b></p>
-<div class="lojas" id="lojas" hidden></div>
-<a class="cupom" href="https://tr.ee/olhadapromos?utm_source=beacons&amp;utm_medium=lib_share&amp;utm_campaign=olhadatec" target="_blank" rel="noopener"><b>SE QUISER CONSEGUIR CUPONS PRA TODOS ELES</b><span>Entre no grupo da Olhada Promos →</span></a>
-<div class="bar" id="bar"></div>
-<ul class="leg" id="leg"></ul>
-<div class="scale" id="scale"></div>
-<p class="note">Se o ambiente tiver muita entrada de ar (porta ou janela abrindo, frestas) ou for muito úmido ou ensolarado, considere subir um tamanho.</p>
-</section>
-</div>
+<div id="app"></div>
 </div></main>
 
-<section class="band calc"><div class="wrap">
-<h2>Como chegamos nesse número</h2>
-<div class="scroll"><table>
-<thead><tr><th>Item</th><th>Regra</th><th style="text-align:right">BTUs</th></tr></thead>
-<tbody id="tb"></tbody>
-</table></div>
-<p class="foot">Base de 600 BTU por m², com ajustes por altura do teto, sol, pessoas, eletrônicos e ambiente integrado. O resultado é uma estimativa: vedação e hábitos de uso também influenciam.</p>
-</div></section>
-
-<div class="sticky"><span><small>Você precisa de</small><b id="s-rec">9.000 BTUs</b></span><a id="s-go" href="#lojas" hidden>Ver aparelhos</a></div>
+<footer class="band"><div class="wrap">
+<span>© Olhada Tec · Calculadora para uso residencial. O resultado é uma estimativa.</span>
+<span>Os links são de afiliado: comprando por eles você apoia o Olhada Tec sem pagar nada a mais.</span>
+</div></footer>
 
 <script>
 {
 /* ===== APARELHOS INDICADOS =====
    Um item por aparelho. Pode ter mais de um aparelho no mesmo BTU.
-   { btu: 9000, nome: "Marca Modelo 9.000", link: "https://..." },
-   Os tamanhos da calculadora são os BTUs desta lista. */
+   tag: selo que aparece no card (deixe "" para não mostrar). destaque: true pinta o selo de magenta. */
 const PRODUTOS=[
-  { btu: 9000,  nome: "Midea 9.000 BTUs",  link: "https://meli.la/1J3gS3K" },
-  { btu: 9000,  nome: "Daikin 9.000 BTUs", link: "https://meli.la/1mNzn4G" },
-  { btu: 12000, nome: "Midea 12.000 BTUs",  link: "https://meli.la/18B8frK" },
-  { btu: 12000, nome: "Daikin 12.000 BTUs", link: "https://meli.la/2KBm6xW" },
-  { btu: 18000, nome: "Midea 18.000 BTUs",  link: "https://meli.la/1xBTCXN" },
-  { btu: 18000, nome: "Daikin 18.000 BTUs", link: "https://meli.la/2bp6dFd" },
-  { btu: 24000, nome: "Midea 24.000 BTUs",  link: "https://meli.la/1HMtjue" },
-  { btu: 24000, nome: "Daikin 24.000 BTUs", link: "https://meli.la/2tt6p6g" },
+  { btu: 9000,  marca: "Midea",  tag: "Custo-benefício", destaque: true,  link: "https://meli.la/1J3gS3K" },
+  { btu: 9000,  marca: "Daikin", tag: "Linha premium",   destaque: false, link: "https://meli.la/1mNzn4G" },
+  { btu: 12000, marca: "Midea",  tag: "Custo-benefício", destaque: true,  link: "https://meli.la/18B8frK" },
+  { btu: 12000, marca: "Daikin", tag: "Linha premium",   destaque: false, link: "https://meli.la/2KBm6xW" },
+  { btu: 18000, marca: "Midea",  tag: "Custo-benefício", destaque: true,  link: "https://meli.la/1xBTCXN" },
+  { btu: 18000, marca: "Daikin", tag: "Linha premium",   destaque: false, link: "https://meli.la/2bp6dFd" },
+  { btu: 24000, marca: "Midea",  tag: "Custo-benefício", destaque: true,  link: "https://meli.la/1HMtjue" },
+  { btu: 24000, marca: "Daikin", tag: "Linha premium",   destaque: false, link: "https://meli.la/2tt6p6g" },
 ];
-const PADRAO=[9000,12000,18000,24000,30000,36000,48000,60000];
+const GRUPO="https://tr.ee/olhadapromos?utm_source=beacons&utm_medium=lib_share&utm_campaign=olhadatec";
 /* =============================== */
-const SIZES=PRODUTOS.length?[...new Set(PRODUTOS.map(p=>+p.btu))].sort((a,b)=>a-b):PADRAO;
+
+const SIZES=[...new Set(PRODUTOS.map(p=>+p.btu))].sort((a,b)=>a-b);
 const MAX=SIZES[SIZES.length-1];
+const app=document.getElementById("app"),hero=document.getElementById("hero");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const okUrl=u=>/^https?:\/\//i.test(String(u));
-const st={area:"8",alt:"2,50",sol:"forte",pes:2,ele:"sim",int:"nao"};
-const $=id=>document.getElementById(id);
 const fmt=n=>Math.round(n).toLocaleString("pt-BR");
 const num=s=>{const v=parseFloat(String(s).replace(/\s/g,"").replace(",","."));return isFinite(v)?v:NaN};
+const mq=q=>!!(window.matchMedia&&window.matchMedia(q).matches);
+const reduce=mq("(prefers-reduced-motion: reduce)");
+const ok='<svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#000"/><path d="M5.5 10.3l3 3L14.5 7" fill="none" stroke="#e8e7e7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const I={
+ quarto:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 25V9M3 20h26v5M29 20v-4a4 4 0 0 0-4-4H14v8"/><circle cx="8.5" cy="15" r="2.5"/></svg>',
+ sala:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15V11a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v4"/><path d="M4 15a2 2 0 0 1 4 0v3h16v-3a2 2 0 0 1 4 0v7H4z"/><path d="M7 22v3M25 22v3"/></svg>',
+ escritorio:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="22" height="15" rx="2"/><path d="M12 27h8M16 20v7"/></svg>',
+ cozinha:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14h20v9a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z"/><path d="M3 14h26M12 9c0-2 2-2 2-4M18 9c0-2 2-2 2-4"/></svg>',
+ outro:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14 16 5l11 9v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M13 27v-8h6v8"/></svg>',
+ pouco:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 24h14a5 5 0 0 0 0-10 7 7 0 0 0-13.5 2A4 4 0 0 0 9 24z"/></svg>',
+ medio:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M3 12h2M5.6 5.6l1.4 1.4M18.4 5.6 17 7"/><path d="M12 26h12a4 4 0 0 0 0-8 6 6 0 0 0-11 1.5A3.3 3.3 0 0 0 12 26z"/></svg>',
+ forte:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="6"/><path d="M16 3v3M16 26v3M3 16h3M26 16h3M6.8 6.8l2.1 2.1M23.1 23.1l2.1 2.1M6.8 25.2l2.1-2.1M23.1 8.9l2.1-2.1"/></svg>'
+};
+const ROOMS={
+ quarto:{l:"Quarto",s:"Seu quarto",d:"do seu quarto",e:"no seu quarto"},
+ sala:{l:"Sala",s:"Sua sala",d:"da sua sala",e:"na sua sala"},
+ escritorio:{l:"Escritório",s:"Seu escritório",d:"do seu escritório",e:"no seu escritório"},
+ cozinha:{l:"Cozinha",s:"Sua cozinha",d:"da sua cozinha",e:"na sua cozinha"},
+ outro:{l:"Outro",s:"Seu ambiente",d:"do ambiente",e:"no ambiente"}
+};
+const TETO={normal:{l:"Normal",s:"até 2,7 m",f:0},alto:{l:"Alto",s:"2,8 a 2,9 m",f:.1},muito:{l:"Muito alto",s:"3 a 3,5 m",f:.2},extra:{l:"Pé-direito duplo",s:"acima de 3,5 m",f:.3}};
+const TOTAL=5;
+const st={step:1,room:"",area:"",sol:"",pes:0,ele:"nao",int:"nao",teto:"normal",dims:false};
 
 function calc(){
-  const area=num(st.area),alt=num(st.alt);
-  const okA=area>0,okH=alt>0;
-  $("w-area").classList.toggle("bad",!okA&&st.area!=="");
-  $("w-alt").classList.toggle("bad",!okH&&st.alt!=="");
-  const a=okA?area:0,h=okH?alt:0;
-  const base=a*600;
-  const fh=h>3.5?.3:h>=3?.2:h>=2.8?.1:0;
-  const fs=st.sol==="forte"?.2:st.sol==="medio"?.1:0;
-  const extra=Math.max(0,st.pes-1);
+  const a=num(st.area)||0,base=a*600,fh=TETO[st.teto].f,fs=st.sol==="forte"?.2:st.sol==="medio"?.1:0,extra=Math.max(0,st.pes-1);
   const parts=[
-    {n:"BTU base",r:(okA?String(st.area).replace(".",","):"0")+" m² × 600",v:base,c:"#66c4d3"},
-    {n:"Altura do teto",r:fh?`+${fh*100}% (teto de ${String(st.alt).replace(".",",")} m)`:"Até 2,79 m não muda",v:base*fh,c:"#8aa9c9"},
-    {n:"Sol",r:fs?`+${fs*100}% (sol ${st.sol==="forte"?"forte":"médio"})`:"Pouco sol não muda",v:base*fs,c:"#ae5099"},
+    {n:"Base: área × 600",r:`${String(st.area).replace(".",",")} m² × 600`,v:base,c:"#66c4d3"},
+    {n:"Altura do teto",r:fh?`+${fh*100}% (${TETO[st.teto].s})`:"Teto normal, sem ajuste",v:base*fh,c:"#8aa9c9"},
+    {n:"Sol",r:fs?`+${fs*100}% (sol ${st.sol==="forte"?"forte":"médio"})`:"Pouco sol, sem ajuste",v:base*fs,c:"#ae5099"},
     {n:"Pessoas",r:`600 × ${extra} pessoa${extra===1?"":"s"} além da primeira`,v:extra*600,c:"#d38cc3"},
     {n:"Eletrônicos",r:st.ele==="sim"?"+800 por eletrônicos fortes":"Sem eletrônicos fortes",v:st.ele==="sim"?800:0,c:"#9c8fb8"},
-    {n:"Ambiente integrado",r:st.int==="sim"?"+30% do BTU base":"Ambiente fechado",v:st.int==="sim"?base*.3:0,c:"#e8e7e7"}
+    {n:"Ambiente integrado",r:st.int==="sim"?"+30% da base":"Ambiente fechado",v:st.int==="sim"?base*.3:0,c:"#e8e7e7"}
   ];
-  const tot=Math.round(parts.reduce((s,p)=>s+p.v,0));
-  const rec=SIZES.find(x=>x>=tot);
-  $("btu").textContent=fmt(tot);
-  $("rec").textContent=!tot?"—":rec?fmt(rec)+" BTUs":"mais de "+fmt(MAX)+" BTUs";
-  $("s-rec").textContent=!tot?"—":rec?fmt(rec)+" BTUs":fmt(MAX)+"+ BTUs";
-  const lista=tot&&rec?PRODUTOS.filter(p=>+p.btu===rec&&okUrl(p.link)):[];
-  $("lojas").hidden=!lista.length;
-  $("lojas").innerHTML=lista.length?`<h3>Clique e veja o aparelho indicado</h3>`+lista.map(p=>`<a class="loja" href="${esc(p.link)}" target="_blank" rel="noopener"><span>${esc(p.nome)}</span><b>Ver no Mercado Livre →</b></a>`).join(""):"";
-  $("s-go").hidden=!lista.length;
-  $("bar").innerHTML=tot?parts.filter(p=>p.v>0).map(p=>`<i style="width:${p.v/tot*100}%;background:${p.c}" title="${p.n}"></i>`).join(""):"";
-  $("leg").innerHTML=parts.map(p=>`<li style="--c:${p.c}" class="${p.v?"":"zero"}"><span>${p.n}</span><b>${p.v?"+"+fmt(p.v):"0"}</b></li>`).join("");
-  $("scale").innerHTML=SIZES.map(x=>`<span class="${x===rec&&tot?"on":""}">${fmt(x/1000)} mil</span>`).join("")+(tot&&!rec?`<span class="on wide">Acima de ${fmt(MAX/1000)} mil: use mais de um aparelho ou fale com um técnico</span>`:"");
-  $("tb").innerHTML=parts.map(p=>`<tr><td>${p.n}</td><td>${p.r}</td><td class="n">${p.v?fmt(p.v):"0"}</td></tr>`).join("")+`<tr class="tot"><td>Total</td><td></td><td class="n">${fmt(tot)}</td></tr>`;
+  return {parts,tot:Math.round(parts.reduce((s,p)=>s+p.v,0))};
+}
+function recommend(tot){
+  const one=SIZES.find(x=>x>=tot);if(one)return{qty:1,size:one};
+  const two=SIZES.find(x=>2*x>=tot);if(two)return{qty:2,size:two};
+  return{qty:0,size:MAX};
 }
 
-function sync(){
-  $("area").value=st.area;$("alt").value=st.alt;$("pes").textContent=st.pes;
-  document.querySelectorAll(".seg").forEach(g=>g.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===st[g.dataset.k])));
-  $("menos").disabled=st.pes<=1;
-  calc();
+function prog(){
+  return `<div class="prog"><button class="back" type="button" data-act="back" ${st.step===1?"hidden":""}>← Voltar</button><div class="track" aria-hidden="true"><i style="width:${(st.step-1)/TOTAL*100+100/TOTAL/2}%"></i></div><span class="count">Pergunta ${st.step} de ${TOTAL}</span></div>`;
+}
+const opt=(k,v,b,s,icon,pressed)=>`<button type="button" class="opt" data-k="${k}" data-v="${v}" aria-pressed="${pressed}">${icon||""}<b>${b}</b>${s?`<span>${s}</span>`:""}</button>`;
+
+function render(focusFirst){
+  hero.hidden=st.step>TOTAL;
+  document.getElementById("stage").classList.toggle("solo",st.step>TOTAL);
+  if(st.step>TOTAL)return result();
+  const R=ROOMS[st.room]||ROOMS.outro;let h="";
+  if(st.step===1){
+    h=`<h2>Qual cômodo vai receber o ar?</h2><p class="help">Toque em uma opção.</p><div class="opts cols5">`+
+      Object.entries(ROOMS).map(([k,r])=>opt("room",k,r.l,"",I[k],st.room===k)).join("")+`</div>`;
+  }else if(st.step===2){
+    const chips=[6,9,12,15,20,25,30];
+    h=`<h2>Qual o tamanho ${R.d}?</h2><p class="help">Em metros quadrados. Toque num tamanho aproximado ou digite.</p>
+    <div class="area"><input id="area" inputmode="decimal" autocomplete="off" placeholder="Ex.: 12" value="${esc(st.area)}" aria-label="Área em metros quadrados"><span>m²</span></div>
+    <div class="chips">${chips.map(c=>`<button type="button" class="chip" data-chip="${c}" aria-pressed="${num(st.area)===c}">${c} m²</button>`).join("")}</div>
+    <button type="button" class="link" data-act="dims">${st.dims?"Fechar":"Não sei a área: calcular pelo comprimento × largura"}</button>
+    ${st.dims?`<div class="dims"><label>Comprimento (m)<input id="dc" inputmode="decimal" placeholder="Ex.: 4"></label><b>×</b><label>Largura (m)<input id="dl" inputmode="decimal" placeholder="Ex.: 3"></label></div>`:""}
+    <p class="err" id="err"></p>
+    <button type="button" class="go" data-act="next" ${num(st.area)>0?"":"disabled"}>Continuar →</button>`;
+  }else if(st.step===3){
+    h=`<h2>Quanto sol bate ${R.e}?</h2><p class="help">O sol esquenta o cômodo e pede mais potência.</p><div class="opts">`+
+      opt("sol","pouco","Pouco","Sombra quase o dia todo",I.pouco,st.sol==="pouco")+
+      opt("sol","medio","Médio","Sol em parte do dia",I.medio,st.sol==="medio")+
+      opt("sol","forte","Forte","Sol da tarde ou o dia todo",I.forte,st.sol==="forte")+`</div>`;
+  }else if(st.step===4){
+    h=`<h2>Quantas pessoas costumam ficar ${R.e}?</h2><p class="help">Conte você também. Cada pessoa esquenta o ambiente.</p><div class="nums">`+
+      [1,2,3,4,5,6,7,8].map(n=>opt("pes",n,n===8?"8+":n,"","",st.pes===n)).join("")+`</div>`;
+  }else{
+    h=`<h2>Últimos detalhes</h2><p class="help">Já deixamos o mais comum marcado. Mude só se for diferente.</p><div class="det">
+    <div><p class="lab">Tem TV grande, PC gamer ou muitos eletrônicos ligados?</p><div class="seg">${opt("ele","nao","Não","","",st.ele==="nao")}${opt("ele","sim","Sim","","",st.ele==="sim")}</div></div>
+    <div><p class="lab">É integrado com outro ambiente? <span style="font:400 14px Inter,sans-serif;color:var(--mute)">(ex.: sala + cozinha sem porta)</span></p><div class="seg">${opt("int","nao","Não","","",st.int==="nao")}${opt("int","sim","Sim","","",st.int==="sim")}</div></div>
+    <div><p class="lab">Altura do teto</p><div class="seg">${Object.entries(TETO).map(([k,t])=>opt("teto",k,`${t.l} <span style="font-weight:400;color:var(--mute)">· ${t.s}</span>`,"","",st.teto===k)).join("")}</div></div>
+    </div><button type="button" class="go" data-act="next">Ver meu resultado →</button>`;
+  }
+  app.innerHTML=`<div class="card" id="card">${prog()}<div class="q">${h}</div></div>`;
+  if(focusFirst){
+    const c=document.getElementById("card"),r=c.getBoundingClientRect();
+    if(r.top<0||r.top>innerHeight*.5)c.scrollIntoView({block:"start"});
+  }
+  if(st.step===2&&focusFirst&&mq("(hover:hover)"))document.getElementById("area")?.focus();
 }
 
-$("area").addEventListener("input",e=>{st.area=e.target.value;calc()});
-$("alt").addEventListener("input",e=>{st.alt=e.target.value;calc()});
-document.querySelectorAll(".seg").forEach(g=>g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st[g.dataset.k]=b.dataset.v;sync()}));
-$("menos").addEventListener("click",()=>{if(st.pes>1){st.pes--;sync()}});
-$("mais").addEventListener("click",()=>{if(st.pes<50){st.pes++;sync()}});
-$("reset").addEventListener("click",()=>{Object.assign(st,{area:"",alt:"2,70",sol:"pouco",pes:1,ele:"nao",int:"nao"});sync();$("area").focus()});
-$("f").addEventListener("submit",e=>e.preventDefault());
-sync();
+function go(n){st.step=n;render(true)}
+
+function result(){
+  const R=ROOMS[st.room]||ROOMS.outro,{parts,tot}=calc(),rec=recommend(tot);
+  const lista=PRODUTOS.filter(p=>+p.btu===rec.size&&/^https?:\/\//i.test(p.link));
+  let ideal,why;
+  if(rec.qty===1){ideal=`O ideal: ar de ${fmt(rec.size)} BTUs`;why=`Cobre os ${fmt(tot)} BTUs ${R.d} com folga, sem gastar energia à toa.`}
+  else if(rec.qty===2){ideal=`O ideal: 2 aparelhos de ${fmt(rec.size)} BTUs`;why=`Um aparelho só não dá conta de ${fmt(tot)} BTUs. Com 2 de ${fmt(rec.size)} (${fmt(rec.size*2)} no total) o ambiente gela por igual.`}
+  else{ideal=`Ambiente grande: mais de ${fmt(MAX*2)} BTUs`;why=`Para esse tamanho, o ideal é um projeto com um técnico de climatização.`}
+  const prods=rec.qty?`<section class="sec"><h2>Os aparelhos que o Olhada Tec indica</h2><p class="help">Escolhidos para ${fmt(rec.size)} BTUs. Toque para ver o preço de hoje.</p><div class="prods">`+
+    lista.map(p=>`<a class="prod" href="${esc(p.link)}" target="_blank" rel="noopener">${p.tag?`<span class="tag${p.destaque?" hot":""}">${esc(p.tag)}</span>`:""}<span class="brand">${esc(p.marca)}</span><span class="spec">${fmt(p.btu)} BTUs${rec.qty===2?` · <span class="qty">leve 2 unidades</span>`:""}</span><span class="cta">Ver preço de hoje →</span><span class="safe"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 1.5 2.5 3.2v3.3c0 2.8 2 4.8 4.5 6 2.5-1.2 4.5-3.2 4.5-6V3.2z"/><path d="M5 7l1.5 1.5L9.2 5.8" stroke-linecap="round"/></svg>Compra Garantida do Mercado Livre</span></a>`).join("")+`</div></section>`
+    :`<div class="big-note"><b>Precisa de um projeto sob medida.</b> Acima de ${fmt(MAX*2)} BTUs vale chamar um técnico para dividir o ambiente em mais aparelhos.</div>`;
+  const url=location.href.split("#")[0];
+  const wa="https://wa.me/?text="+encodeURIComponent(`Descobri o ar-condicionado certo pro meu cômodo com a calculadora do Olhada Tec. Faz a sua, leva 30 segundos: ${url}`);
+  app.innerHTML=`<div class="res">
+  <div class="reveal"><p class="k">${R.s} de ${esc(String(st.area).replace(".",","))} m² precisa de</p><p class="big"><span class="gt" id="cnt">0</span></p><p class="unit">BTU/h</p>
+  <div class="ideal">${ok}<span>${ideal}</span></div><p class="why">${why}</p></div>
+  ${prods}
+  <a class="cupom" href="${esc(GRUPO)}" target="_blank" rel="noopener"><span class="pre">Antes de comprar</span><b>SE QUISER CONSEGUIR CUPONS PRA TODOS ELES</b><span class="btn">Quero os cupons →</span><span class="grp">Grupo Olhada Promos</span></a>
+  <div class="share"><p>Conhece alguém escolhendo ar-condicionado? Manda a calculadora pra ele.</p><div class="btns"><a class="wa" href="${wa}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg>Enviar no WhatsApp</a><button type="button" class="cp" data-act="copy">Copiar link</button></div></div>
+  <details><summary>Ver a conta completa</summary><div class="in">
+  <div class="bar">${tot?parts.filter(p=>p.v>0).map(p=>`<i style="width:${p.v/tot*100}%;background:${p.c}"></i>`).join(""):""}</div>
+  <div class="scroll"><table><thead><tr><th>Item</th><th>Regra</th><th style="text-align:right">BTUs</th></tr></thead><tbody>
+  ${parts.map(p=>`<tr><td><span class="sw" style="background:${p.c}"></span>${p.n}</td><td>${p.r}</td><td class="n">${p.v?fmt(p.v):"0"}</td></tr>`).join("")}
+  <tr class="tot"><td>Total</td><td></td><td class="n">${fmt(tot)}</td></tr></tbody></table></div>
+  <p class="note">Se o cômodo tiver muita entrada de ar (porta ou janela abrindo, frestas) ou for muito úmido, considere subir um tamanho.</p></div></details>
+  <button type="button" class="again" data-act="again">↺ Refazer o cálculo</button></div>`;
+  scrollTo({top:0,behavior:"auto"});
+  const el=document.getElementById("cnt");
+  if(reduce){el.textContent=fmt(tot);return}
+  el.textContent=fmt(tot);
+  let t0=0;const D=1100;
+  const tick=t=>{if(!t0)t0=t;const k=Math.min(1,Math.max(0,(t-t0)/D)),e=1-Math.pow(1-k,3);el.textContent=fmt(tot*e);if(k<1)requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+  setTimeout(()=>{el.textContent=fmt(tot)},D+400);
+}
+
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.k){
+    const k=b.dataset.k,v=b.dataset.v;st[k]=k==="pes"?+v:v;
+    if(st.step===5){render();return}
+    render();setTimeout(()=>go(st.step+1),180);return;
+  }
+  if(b.dataset.chip){st.area=b.dataset.chip;render();return}
+  const a=b.dataset.act;
+  if(a==="back")go(st.step-1);
+  else if(a==="next"){if(st.step===2&&!(num(st.area)>0))return;go(st.step+1)}
+  else if(a==="dims"){st.dims=!st.dims;render();if(st.dims)document.getElementById("dc")?.focus()}
+  else if(a==="again"){Object.assign(st,{step:1,room:"",area:"",sol:"",pes:0,ele:"nao",int:"nao",teto:"normal",dims:false});render();scrollTo({top:0})}
+  else if(a==="copy"){const u=location.href.split("#")[0];try{navigator.clipboard.writeText(u).then(()=>{b.textContent="Link copiado!"},()=>{b.textContent=u})}catch(_){b.textContent=u}}
+});
+app.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.id==="area"){
+    st.area=t.value;const v=num(t.value),err=document.getElementById("err");
+    err.textContent=t.value&&!(v>0)?"Digite só números. Ex.: 12 ou 12,5":v>500?"Conferiu? Acima de 500 m² é bem grande para uso residencial.":"";
+    document.querySelector('[data-act="next"]').disabled=!(v>0);
+    document.querySelectorAll("[data-chip]").forEach(c=>c.setAttribute("aria-pressed",num(c.dataset.chip)===v));
+  }
+  if(t.id==="dc"||t.id==="dl"){
+    const c=num(document.getElementById("dc").value),l=num(document.getElementById("dl").value);
+    if(c>0&&l>0){const a=Math.round(c*l*10)/10;st.area=String(a).replace(".",",");const ai=document.getElementById("area");ai.value=st.area;ai.dispatchEvent(new Event("input",{bubbles:true}))}
+  }
+});
+app.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="area"&&num(st.area)>0)go(3)});
+render(false);
 }
 </script>
 </body>
