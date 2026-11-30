@@ -1,4 +1,4 @@
-**Acesse a calculadora:** https://aqueleotaldohacker-glitch.github.io/calculadora-btu/
+**Acesse a calculadora:** https://olhadatec.github.io/calculadora-btu/
 
 # Olhada nas Promoções | Salvando seu R$
 
