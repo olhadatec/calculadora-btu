@@ -58,6 +58,11 @@ form{display:grid;gap:18px;align-content:start}
 .loja b{color:var(--cold);white-space:nowrap}
 .loja:hover{background:color-mix(in srgb,var(--cold) 10%,var(--bg))}
 .loja:focus-visible{outline:3px solid color-mix(in srgb,var(--cold) 45%,transparent);outline-offset:2px}
+.cupom{display:grid;gap:4px;margin-top:16px;padding:16px 18px;border-radius:12px;background:#c94300;color:#fff;text-decoration:none;text-align:center}
+.cupom b{font:800 clamp(19px,2.4vw,23px)/1.15 Archivo,sans-serif;letter-spacing:.01em}
+.cupom span{font-weight:600;font-size:15px}
+.cupom:hover{background:#a83800}
+.cupom:focus-visible{outline:3px solid color-mix(in srgb,#c94300 45%,transparent);outline-offset:2px}
 .sticky a{color:var(--onc);font-weight:700;white-space:nowrap}
 .bar{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:24px 0 10px;background:var(--line)}
 .bar i{display:block;height:100%;transition:width .35s ease}
@@ -143,6 +148,7 @@ body{padding-bottom:76px}
 <p class="big"><span id="btu">7.160</span><small>BTU/h</small></p>
 <div class="pick"><span>Aparelho recomendado</span><b id="rec">9.000 BTUs</b></div>
 <div class="lojas" id="lojas" hidden></div>
+<a class="cupom" href="https://tr.ee/olhadapromos?utm_source=beacons&amp;utm_medium=lib_share&amp;utm_campaign=olhadatec" target="_blank" rel="noopener"><b>SE QUISER CONSEGUIR CUPONS PRA TODOS ELES</b><span>Entre no grupo da Olhada Promos →</span></a>
 <div class="bar" id="bar"></div>
 <ul class="leg" id="leg"></ul>
 <div class="scale" id="scale"></div>
