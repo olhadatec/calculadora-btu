@@ -52,6 +52,13 @@ form{display:grid;gap:18px;align-content:start}
 .big small{font-size:.32em;font-weight:700;letter-spacing:0;color:var(--mute);margin-left:6px}
 .pick{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:16px 0 0;padding:14px 16px;background:var(--cold);color:var(--onc);border-radius:12px}
 .pick b{font:800 30px Archivo,sans-serif;white-space:nowrap}
+.lojas{display:grid;gap:8px;margin-top:14px}
+.lojas .k{margin:0}
+.loja{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;min-height:48px;padding:10px 14px;border:1.5px solid var(--cold);border-radius:12px;background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600}
+.loja b{color:var(--cold);white-space:nowrap}
+.loja:hover{background:color-mix(in srgb,var(--cold) 10%,var(--bg))}
+.loja:focus-visible{outline:3px solid color-mix(in srgb,var(--cold) 45%,transparent);outline-offset:2px}
+.sticky a{color:var(--onc);font-weight:700;white-space:nowrap}
 .bar{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:24px 0 10px;background:var(--line)}
 .bar i{display:block;height:100%;transition:width .35s ease}
 .bar i+i{border-left:2px solid var(--panel)}
@@ -135,6 +142,7 @@ body{padding-bottom:76px}
 <p class="k">Seu ambiente precisa de</p>
 <p class="big"><span id="btu">7.160</span><small>BTU/h</small></p>
 <div class="pick"><span>Aparelho recomendado</span><b id="rec">9.000 BTUs</b></div>
+<div class="lojas" id="lojas" hidden></div>
 <div class="bar" id="bar"></div>
 <ul class="leg" id="leg"></ul>
 <div class="scale" id="scale"></div>
@@ -152,11 +160,23 @@ body{padding-bottom:76px}
 <p class="foot">Base de 600 BTU por m², com ajustes por altura do teto, sol, pessoas, eletrônicos e ambiente integrado. O resultado é uma estimativa: vedação e hábitos de uso também influenciam.</p>
 </div></div>
 
-<div class="sticky" aria-hidden="true"><span id="s-btu">7.160 BTU/h</span><span>Compre: <b id="s-rec">9.000</b></span></div>
+<div class="sticky" aria-hidden="true"><span id="s-btu">7.160 BTU/h</span><span>Compre: <b id="s-rec">9.000</b></span><a id="s-go" href="#lojas" tabindex="-1" hidden>Ver modelos</a></div>
 
 <script>
 {
-const SIZES=[9000,12000,18000,24000,30000,36000,48000,60000];
+/* ===== APARELHOS INDICADOS (preencher com a lista do Jordão) =====
+   Um item por aparelho. Pode ter mais de um aparelho no mesmo BTU.
+   { btu: 9000, nome: "Marca Modelo Inverter 9.000", link: "https://..." },
+   Os tamanhos da calculadora passam a ser os BTUs desta lista.
+   Enquanto a lista estiver vazia, usa os tamanhos padrão abaixo. */
+const PRODUTOS=[
+];
+const PADRAO=[9000,12000,18000,24000,30000,36000,48000,60000];
+/* ================================================================= */
+const SIZES=PRODUTOS.length?[...new Set(PRODUTOS.map(p=>+p.btu))].sort((a,b)=>a-b):PADRAO;
+const MAX=SIZES[SIZES.length-1];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const okUrl=u=>/^https?:\/\//i.test(String(u));
 const DEF={area:"8",alt:"2,50",sol:"forte",pes:2,ele:"sim",int:"nao"};
 const st={...DEF};
 const $=id=>document.getElementById(id);
@@ -184,12 +204,16 @@ function calc(){
   const tot=Math.round(parts.reduce((s,p)=>s+p.v,0));
   const rec=SIZES.find(x=>x>=tot);
   $("btu").textContent=fmt(tot);
-  $("rec").textContent=!tot?"—":rec?fmt(rec)+" BTUs":"Mais de 60.000";
+  $("rec").textContent=!tot?"—":rec?fmt(rec)+" BTUs":"Mais de "+fmt(MAX);
   $("s-btu").textContent=fmt(tot)+" BTU/h";
-  $("s-rec").textContent=!tot?"—":rec?fmt(rec):"60.000+";
+  $("s-rec").textContent=!tot?"—":rec?fmt(rec):fmt(MAX)+"+";
+  const lista=tot&&rec?PRODUTOS.filter(p=>+p.btu===rec&&okUrl(p.link)):[];
+  $("lojas").hidden=!lista.length;
+  $("lojas").innerHTML=lista.length?`<p class="k">${lista.length>1?"Modelos indicados":"Modelo indicado"}</p>`+lista.map(p=>`<a class="loja" href="${esc(p.link)}" target="_blank" rel="noopener"><span>${esc(p.nome)}</span><b>Ver oferta →</b></a>`).join(""):"";
+  $("s-go").hidden=!lista.length;
   $("bar").innerHTML=tot?parts.filter(p=>p.v>0).map(p=>`<i style="width:${p.v/tot*100}%;background:${p.c}" title="${p.n}"></i>`).join(""):"";
   $("leg").innerHTML=parts.map(p=>`<li style="--c:${p.c}" class="${p.v?"":"zero"}"><span>${p.n}</span><b>${p.v?"+"+fmt(p.v):"0"}</b></li>`).join("");
-  $("scale").innerHTML=SIZES.map(x=>`<span class="${x===rec&&tot?"on":""}">${fmt(x/1000)} mil</span>`).join("")+(tot&&!rec?`<span class="on">Acima de 60 mil: use mais de um aparelho ou fale com um técnico</span>`:"");
+  $("scale").innerHTML=SIZES.map(x=>`<span class="${x===rec&&tot?"on":""}">${fmt(x/1000)} mil</span>`).join("")+(tot&&!rec?`<span class="on">Acima de ${fmt(MAX/1000)} mil: use mais de um aparelho ou fale com um técnico</span>`:"");
   $("tb").innerHTML=parts.map(p=>`<tr><td>${p.n}</td><td>${p.r}</td><td class="n">${p.v?fmt(p.v):"0"}</td></tr>`).join("")+`<tr class="tot"><td>Total</td><td></td><td class="n">${fmt(tot)}</td></tr>`;
 }
 
