@@ -170,6 +170,14 @@ body{padding-bottom:76px}
    Os tamanhos da calculadora passam a ser os BTUs desta lista.
    Enquanto a lista estiver vazia, usa os tamanhos padrão abaixo. */
 const PRODUTOS=[
+  { btu: 9000,  nome: "Midea 9.000 BTUs",  link: "https://meli.la/1J3gS3K" },
+  { btu: 9000,  nome: "Daikin 9.000 BTUs", link: "https://meli.la/1mNzn4G" },
+  { btu: 12000, nome: "Midea 12.000 BTUs",  link: "https://meli.la/18B8frK" },
+  { btu: 12000, nome: "Daikin 12.000 BTUs", link: "https://meli.la/2KBm6xW" },
+  { btu: 18000, nome: "Midea 18.000 BTUs",  link: "https://meli.la/1xBTCXN" },
+  { btu: 18000, nome: "Daikin 18.000 BTUs", link: "https://meli.la/2bp6dFd" },
+  { btu: 24000, nome: "Midea 24.000 BTUs",  link: "https://meli.la/1HMtjue" },
+  { btu: 24000, nome: "Daikin 24.000 BTUs", link: "https://meli.la/2tt6p6g" },
 ];
 const PADRAO=[9000,12000,18000,24000,30000,36000,48000,60000];
 /* ================================================================= */
@@ -209,7 +217,7 @@ function calc(){
   $("s-rec").textContent=!tot?"—":rec?fmt(rec):fmt(MAX)+"+";
   const lista=tot&&rec?PRODUTOS.filter(p=>+p.btu===rec&&okUrl(p.link)):[];
   $("lojas").hidden=!lista.length;
-  $("lojas").innerHTML=lista.length?`<p class="k">${lista.length>1?"Modelos indicados":"Modelo indicado"}</p>`+lista.map(p=>`<a class="loja" href="${esc(p.link)}" target="_blank" rel="noopener"><span>${esc(p.nome)}</span><b>Ver oferta →</b></a>`).join(""):"";
+  $("lojas").innerHTML=lista.length?`<p class="k">${lista.length>1?"Modelos indicados":"Modelo indicado"}</p>`+lista.map(p=>`<a class="loja" href="${esc(p.link)}" target="_blank" rel="noopener"><span>${esc(p.nome)}</span><b>Ver no Mercado Livre →</b></a>`).join(""):"";
   $("s-go").hidden=!lista.length;
   $("bar").innerHTML=tot?parts.filter(p=>p.v>0).map(p=>`<i style="width:${p.v/tot*100}%;background:${p.c}" title="${p.n}"></i>`).join(""):"";
   $("leg").innerHTML=parts.map(p=>`<li style="--c:${p.c}" class="${p.v?"":"zero"}"><span>${p.n}</span><b>${p.v?"+"+fmt(p.v):"0"}</b></li>`).join("");
