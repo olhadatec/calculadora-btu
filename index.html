@@ -216,16 +216,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
 {
 /* ===== APARELHOS INDICADOS =====
    Um item por aparelho. Pode ter mais de um aparelho no mesmo BTU.
+   ciclo: texto que aparece depois dos BTUs, ex.: "Quente e frio" ou "Só frio" (deixe "" para não mostrar).
    tag: selo que aparece no card (deixe "" para não mostrar). destaque: true pinta o selo de magenta. */
 const PRODUTOS=[
-  { btu: 9000,  marca: "Midea",  tag: "Custo-benefício", destaque: true,  link: "https://meli.la/1J3gS3K" },
-  { btu: 9000,  marca: "Daikin", tag: "Linha premium",   destaque: false, link: "https://meli.la/1mNzn4G" },
-  { btu: 12000, marca: "Midea",  tag: "Custo-benefício", destaque: true,  link: "https://meli.la/21iAJ21" },
-  { btu: 12000, marca: "Daikin", tag: "Linha premium",   destaque: false, link: "https://meli.la/11p1NT1" },
-  { btu: 18000, marca: "Midea",  tag: "Custo-benefício", destaque: true,  link: "https://meli.la/1xBTCXN" },
-  { btu: 18000, marca: "Daikin", tag: "Linha premium",   destaque: false, link: "https://meli.la/1CNLCxd" },
-  { btu: 24000, marca: "Midea",  tag: "Custo-benefício", destaque: true,  link: "https://meli.la/1wSbHYq" },
-  { btu: 24000, marca: "Daikin", tag: "Linha premium",   destaque: false, link: "https://meli.la/2tt6p6g" },
+  { btu: 9000,  marca: "Midea",  ciclo: "Quente e frio", tag: "Custo-benefício", destaque: true,  link: "https://meli.la/1J3gS3K" },
+  { btu: 9000,  marca: "Daikin", ciclo: "Quente e frio", tag: "Linha premium",   destaque: false, link: "https://meli.la/1mNzn4G" },
+  { btu: 12000, marca: "Midea",  ciclo: "Quente e frio", tag: "Custo-benefício", destaque: true,  link: "https://meli.la/21iAJ21" },
+  { btu: 12000, marca: "Daikin", ciclo: "Quente e frio", tag: "Linha premium",   destaque: false, link: "https://meli.la/11p1NT1" },
+  { btu: 18000, marca: "Midea",  ciclo: "Quente e frio", tag: "Custo-benefício", destaque: true,  link: "https://meli.la/1xBTCXN" },
+  { btu: 18000, marca: "Daikin", ciclo: "Quente e frio", tag: "Linha premium",   destaque: false, link: "https://meli.la/1CNLCxd" },
+  { btu: 24000, marca: "Midea",  ciclo: "Quente e frio", tag: "Custo-benefício", destaque: true,  link: "https://meli.la/1wSbHYq" },
+  { btu: 24000, marca: "Daikin", ciclo: "Quente e frio", tag: "Linha premium",   destaque: false, link: "https://meli.la/2tt6p6g" },
 ];
 const GRUPO="https://tr.ee/olhadapromos?utm_source=beacons&utm_medium=lib_share&utm_campaign=olhadatec";
 /* =============================== */
@@ -333,7 +334,7 @@ function result(){
   else if(rec.qty===2){ideal=`O ideal: 2 aparelhos de ${fmt(rec.size)} BTUs`;why=`Um aparelho só não dá conta de ${fmt(tot)} BTUs. Com 2 de ${fmt(rec.size)} (${fmt(rec.size*2)} no total) o ambiente gela por igual.`}
   else{ideal=`Ambiente grande: mais de ${fmt(MAX*2)} BTUs`;why=`Para esse tamanho, o ideal é um projeto com um técnico de climatização.`}
   const prods=rec.qty?`<section class="sec"><h2>Os aparelhos que o Olhada nas Promoções indica</h2><p class="help">Escolhidos para ${fmt(rec.size)} BTUs. Toque para ver o preço de hoje.</p><div class="prods">`+
-    lista.map(p=>`<a class="prod" href="${esc(p.link)}" target="_blank" rel="noopener">${p.tag?`<span class="tag${p.destaque?" hot":""}">${esc(p.tag)}</span>`:""}<span class="brand">${esc(p.marca)}</span><span class="spec">${fmt(p.btu)} BTUs${rec.qty===2?` · <span class="qty">leve 2 unidades</span>`:""}</span><span class="cta">Ver preço de hoje →</span><span class="safe"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 1.5 2.5 3.2v3.3c0 2.8 2 4.8 4.5 6 2.5-1.2 4.5-3.2 4.5-6V3.2z"/><path d="M5 7l1.5 1.5L9.2 5.8" stroke-linecap="round"/></svg>Compra Garantida do Mercado Livre</span></a>`).join("")+`</div></section>`
+    lista.map(p=>`<a class="prod" href="${esc(p.link)}" target="_blank" rel="noopener">${p.tag?`<span class="tag${p.destaque?" hot":""}">${esc(p.tag)}</span>`:""}<span class="brand">${esc(p.marca)}</span><span class="spec">${fmt(p.btu)} BTUs${p.ciclo?` · ${esc(p.ciclo)}`:""}${rec.qty===2?` · <span class="qty">leve 2 unidades</span>`:""}</span><span class="cta">Ver preço de hoje →</span><span class="safe"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 1.5 2.5 3.2v3.3c0 2.8 2 4.8 4.5 6 2.5-1.2 4.5-3.2 4.5-6V3.2z"/><path d="M5 7l1.5 1.5L9.2 5.8" stroke-linecap="round"/></svg>Compra Garantida do Mercado Livre</span></a>`).join("")+`</div></section>`
     :`<div class="big-note"><b>Precisa de um projeto sob medida.</b> Acima de ${fmt(MAX*2)} BTUs vale chamar um técnico para dividir o ambiente em mais aparelhos.</div>`;
   const url=location.href.split("#")[0];
   const wa="https://wa.me/?text="+encodeURIComponent(`Descobri o ar-condicionado certo pro meu cômodo com a calculadora do Olhada nas Promoções. Faz a sua, leva 30 segundos: ${url}`);
